@@ -1,0 +1,49 @@
+# gmail-mark-read configuration
+# Generate a Google App Password at: https://myaccount.google.com/apppasswords
+# (Requires 2-Step Verification to be enabled on the account)
+
+accounts:
+  - name: "Work Gmail"
+    email: "work@gmail.com"
+    app_password: "xxxx xxxx xxxx xxxx"   # 16-char Google App Password (spaces OK)
+    enabled: true
+
+  - name: "Personal Gmail"
+    email: "personal@gmail.com"
+    app_password: "xxxx xxxx xxxx xxxx"
+    enabled: true
+    # Per-account folder override (optional):
+    # folders:
+    #   - "INBOX"
+    #   - "[Gmail]/Spam"
+
+  - name: "Archive account"
+    email: "archive@gmail.com"
+    app_password: "xxxx xxxx xxxx xxxx"
+    enabled: false   # temporarily disabled
+
+# ── Performance ───────────────────────────────────────────────────────────────
+# Number of concurrent IMAP sessions. Keep ≤ 5 to avoid Gmail rate limits.
+max_connections: 3
+
+# Per-IMAP-operation timeout in seconds.
+timeout_secs: 60
+
+# Retry attempts on transient errors (auth failures are never retried).
+max_retries: 3
+
+# Number of messages flagged per STORE command. 500 is a safe default.
+batch_size: 500
+
+# ── Server (advanced) ─────────────────────────────────────────────────────────
+# imap_server: "imap.gmail.com"
+# imap_port: 993
+
+# ── Default folders ───────────────────────────────────────────────────────────
+# Leave empty to process INBOX only (recommended).
+# Uncomment to target specific folders for all accounts.
+# Use --all-folders flag to discover and process every mailbox.
+#
+# folders:
+#   - "INBOX"
+#   - "[Gmail]/Spam"
