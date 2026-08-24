@@ -20,3 +20,6 @@ __pycache__/
 # Added entries (2 items)
 config.yaml
 *.exe
+
+# Added entries (1 items)
+*sublime*

@@ -1,3 +1,9 @@
+// File: cmd\mark-read\main.go
+// Author: Hadi Cahyadi <cumulus13@gmail.com>
+// Date: 2026-08-24
+// Description: 
+// License: MIT
+
 package main
 
 import (
